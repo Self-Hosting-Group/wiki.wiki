@@ -60,11 +60,13 @@ Unit: seconds. If someone wants to set harmonised and safe duration limits acros
 |===
 |Protocol |Role | Product |Issue |When using |Introduced in | Fixed in
 
-|UPnP IGD |Client |Microsoft built-in IGDv1 client on Windows/Xbox |Incompatible with IGDv2 XML description |IGDv2 routers |2001 |✗
+|UPnP IGD |Client |Microsoft built-in IGDv1 client on Windows/Xbox |Incompatible with IGDv2 XML description^1^ |IGDv2 routers |2001 |✗
 |UPnP IGD |Client |Microsoft built-in IGDv1 client on Windows/Xbox |Incompatible with UDA version 2.0 |IGD routers with UDA 2.0|2001 |✗
-|UPnP IGD |Client |Microsoft built-in IGDv1 client on Windows/Xbox |Can only request infinite/static (0) port map duration |Any IGD router |2001 |✗
+|UPnP IGD |Client |Microsoft built-in IGDv1 client on Windows/Xbox |Can only request infinite/static (0) port map duration^1^ |Any IGD router |2001 |✗
 |UPnP IGD |Client |Apple built-in IGDv1 client on macOS/iOS |Incompatible with IGDv2 XML description |IGDv2 routers |2007 |✗
 |===
+
+^1^ https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-xp/bb457077(v=technet.10)#supporting-nat-traversal-in-internet-gateways[Microsoft Windows XP TechNet article]
 
 The list is not complete, but as new ones are found, they will be added.
 
@@ -92,7 +94,7 @@ And more …
 |Apple AirPort home Wi-Fi routers (discontinued) |✗ |✓ |✓ |✗ |✗ |None known
 |ASUS home Wi-Fi routers |✓ |✓ |✓ |✗ |✗ |None known
 |OpenWrt, OPNsense, pfSense … open-source router projects |✓ |✓ |✓ |✓ |✓ (IPv4 only) |None known
-|Cisco, Juniper, Huawei … enterprise routers |✗ |✗ |✓ |✓ |✓ |None known
+|Cisco, F5, Fortinet, Huawei, Juniper … enterprise routers |✗ |✗ |✓ |✓ |✓ |None known
 |===
 
 The list is not complete, because most manufacturers do not provide up-to-date information on the supported protocols and IPv6.
@@ -164,8 +166,9 @@ To discover the router's UPnP IGD endpoints, SSDP multicast (port 1900/UDP) is u
 The UPnP Device Architecture (UDA) describes the addressing, (SSDP) discovery, description, control and eventing, while the UPnP IGD standards describe the (IGD) device/services and the actual port mapping functionality.
 
 * https://upnp.org/specs/arch/UPnP-arch-DeviceArchitecture-v1.0.pdf[UPnP Device Architecture version 1.0], latest version at the time of IGDv1 (https://upnp.org/specs/arch/UPnP-arch-AnnexAIPv6-v1.pdf[Annex A – IPv6])
-* link:https://upnp.org/specs/arch/UPnP-arch-DeviceArchitecture-v1.1.pdf[UPnP Device Architecture version 1.1], preferred for compatibility and latest version at the time of IGDv2
+* link:https://upnp.org/specs/arch/UPnP-arch-DeviceArchitecture-v1.1.pdf[UPnP Device Architecture version 1.1], Appendix A – IPv6 superseded by https://upnp.org/specs/arch/UPnP-arch-DeviceArchitecture-v1.1-AnnexA.pdf[UDA 1.1 Annex A], preferred for compatibility and latest version at the time of IGDv2
 * link:https://openconnectivity.org/upnp-specs/UPnP-arch-DeviceArchitecture-v2.0-20200417.pdf[UPnP Device Architecture version 2.0], incompatible with Microsoft built-in IGDv1 client
+* https://openconnectivity.org/developer/specifications/upnp-resources/upnp/archive-of-previously-published-upnp-device-architectures/[OCF UDA archive]
 
 === UPnP IGDv1
 
@@ -276,4 +279,4 @@ Coming soon …
 
 Coming soon …
 
-© 2025 Self-Hosting-Group, version 1.1.0+2025-01-20
+© 2025 Self-Hosting-Group, version 1.1.1+2025-05-15
