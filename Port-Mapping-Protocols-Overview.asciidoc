@@ -16,10 +16,10 @@ toc::[]
 |===
 |Protocol |IP support |First published |Page count^1^ |Initiated by |Notes
 
-|_link:#upnp-igdv1[UPnP IGDv1,title=UPnP Internet Gateway Device version 1 (Control Protocol)]_ |_IPv4 only_ |_2000, 2008 as ISO/IEC standards, deprecated since 2015_ |_226/-^2^_ |_Microsoft_ |_Microsoft initiated the development of the standards and https://web.archive.org/web/20141115054847/http://support.microsoft.com/kb/323713[introduced] them with Windows XP_
-|link:#upnp-igdv2[UPnP IGDv2,title=UPnP Internet Gateway Device version 2 (Control Protocol)] |IPv4+IPv6 |2010, 2017 as ISO/IEC standards |288/355 |Microsoft and UPnP Forum (now https://openconnectivity.org/developer/specifications/upnp-resources/upnp/[OCF,title=Open Connectivity Foundation]) |Added IPv6 port map support with AddPinhole and faster listing of IPv4 port maps with GetListOfPortMappings, removed infinite/static port map duration support
+|_link:#upnp-igdv1[UPnP IGDv1,title=UPnP Internet Gateway Device version 1 (Control Protocol)]_ |_IPv4 only_ |_2000, 2008 as ISO/IEC standards, deprecated since 2015_ |_226/-^2^_ |_Microsoft_ |_Microsoft initiated the development of the UPnP standards and https://web.archive.org/web/20141115054847/http://support.microsoft.com/kb/323713[introduced] them with Windows XP, however, the required backward compatibility has not been implemented in their software to this day_
+|link:#upnp-igdv2[UPnP IGDv2,title=UPnP Internet Gateway Device version 2 (Control Protocol)] |IPv4+IPv6 |2010, 2017 as ISO/IEC standards |288/355 |Microsoft and UPnP Forum (now https://openconnectivity.org/developer/specifications/upnp-resources/upnp/[OCF,title=Open Connectivity Foundation]) |Added IPv6 port mapping support with AddPinhole and faster listing of IPv4 port maps with GetListOfPortMappings, removed infinite/static port mapping duration support
 |_link:#nat-pmp[NAT-PMP,title=NAT Port Mapping Protocol]_ |_IPv4 only_ |_2005, 2013 as informational IETF RFC 6886, superseded by PCP_ |_33/-^2^_ |_Apple_ |_Compared to UPnP IGD, NAT-PMP (and PCP) is much simpler and easier to use, see https://datatracker.ietf.org/doc/html/rfc6886#section-9.1[9.1 Simplicity] - 9.3 in the standard_
-|link:#port-control-protocol[PCP,title=Port Control Protocol] |IPv4+IPv6 |2010, 2013 as IETF RFC 6887 |88/122 |Apple, Cisco, ISC … |Port Control Protocol (PCP) is the successor to NAT-PMP, has similar protocol concepts and packet formats, but adds support for IPv6 port maps and more
+|link:#port-control-protocol[PCP,title=Port Control Protocol] |IPv4+IPv6 |2010, 2013 as IETF RFC 6887 |88/122 |Apple, Cisco, ISC … |Port Control Protocol (PCP) is the successor to NAT-PMP, shares similar protocol concepts and packet formats, but supports IPv6 port mapping and more
 |===
 
 ^1^ Scope of the required pages of the standards to be considered for the required/including authentication functionality to create port maps. UPnP IGD is calculated using UDA version 1.1, UDA 2.0 would add 61 pages, and does not include the prerequisite SOAP and XML standards. +
@@ -29,7 +29,7 @@ toc::[]
 
 [cols="6*<"]
 |===
-|Protocol |IPv6 port maps |Filter by remote IP/netmask/port |Description for port maps |List port maps |Authentication
+|Protocol |IPv6 port mapping |Filter by remote IP/netmask/port |Description for port maps |List port maps |Authentication
 
 |UPnP IGDv1 |✗ |✓/✗/✗ |✓ |✓ |✗
 |UPnP IGDv2 |✓ |✓/✗/✓ (IPv6 only) |✓ (IPv4 only) |✓ (IPv4 only) |✓^1^ (optional)
@@ -39,7 +39,7 @@ toc::[]
 
 ^1^ No known use of the standard.
 
-== Port map duration
+== Port mapping duration
 
 [cols="4*<"]
 |===
@@ -52,7 +52,7 @@ toc::[]
 |PCP |1, rec. 120 |2^32-1 (163y), rec. 86400 (1d) |Undefined
 |===
 
-Unit: seconds. If someone wants to set harmonised and safe duration limits across protocols, a min/max of 1/86400s for routers and a default of 3600s (600s for short-lived, between 120-7200s) for clients would probably be good. For routers, this would not be fully compliant with UPnP IGD with IPv4.
+Unit: seconds. If someone wants to set harmonised and safe duration limits across protocols, a min/max of 1/86400s for routers and a default of 3600s (600s for short-lived, between 120-7200s) for clients would probably be good. For routers and UPnP IGD with IPv4, this would result in a more restricted/secure maximum port mapping duration of 1d, instead of infinite/7d.
 
 == Compatibility issues
 
@@ -61,8 +61,9 @@ Unit: seconds. If someone wants to set harmonised and safe duration limits acros
 |Protocol |Role | Product |Issue |When using |Introduced in | Fixed in
 
 |UPnP IGD |Client |Microsoft built-in IGDv1 client on Windows/Xbox |Incompatible with IGDv2 XML description^1^ |IGDv2 routers |2001 |✗
-|UPnP IGD |Client |Microsoft built-in IGDv1 client on Windows/Xbox |Incompatible with UDA version 2.0 |IGD routers with UDA 2.0|2001 |✗
-|UPnP IGD |Client |Microsoft built-in IGDv1 client on Windows/Xbox |Can only request infinite/static (0) port map duration^1^ |Any IGD router |2001 |✗
+|UPnP IGD |Client |Microsoft built-in IGDv1 client on Windows |Incompatible with UDA version 2.0 |IGD routers with UDA 2.0|2001 |✗
+|UPnP IGD |Client |Microsoft built-in IGDv1 client on Windows XP |Incompatible with UDA version 1.1/2.0 |IGD routers with UDA 1.1/2.0|2001 |2007 (Vista)
+|UPnP IGD |Client |Microsoft built-in IGDv1 client on Windows/Xbox |Can only request/list infinite/static (0) port mapping duration^1^ |Any IGD router |2001 |✗
 |UPnP IGD |Client |Apple built-in IGDv1 client on macOS/iOS |Incompatible with IGDv2 XML description |IGDv2 routers |2007 |✗
 |===
 
@@ -88,7 +89,7 @@ And more …
 
 [cols="7*<"]
 |===
-|Product |UPnP IGD |NAT-PMP |PCP |IPv6 port maps |Port mapping ACL |Limitations
+|Product |UPnP IGD |NAT-PMP |PCP |IPv6 port mapping |Port mapping ACL |Limitations
 
 |Common home Wi-Fi routers |✓ |✗ |✗ |✗ |✗ |None known
 |Apple AirPort home Wi-Fi routers (discontinued) |✗ |✓ |✓ |✗ |✗ |None known
@@ -103,10 +104,10 @@ The list is not complete, because most manufacturers do not provide up-to-date i
 
 [cols="7*<"]
 |===
-|Product |UPnP IGD |NAT-PMP |PCP |IPv6 port maps |Introduced in |Limitations
+|Product |UPnP IGD |NAT-PMP |PCP |IPv6 port mapping |Introduced in |Limitations
 
-|Apple macOS/iOS (https://developer.apple.com/documentation/dnssd/1804751-dnsservicenatportmappingcreate[API,title=DNS Service Discovery (dnssd) API], https://developer.apple.com/library/archive/samplecode/PortMapper/Introduction/Intro.html[example])|✓ |✓ |✓^1^ |✗ |2007 (no PCP, macOS 10.5, iOS 1), 2013 (macOS 10.9, iOS 7) |link:#compatibility-issues[compatibility issue] with IGDv2
-|Microsoft Windows/Xbox (https://learn.microsoft.com/en-us/windows/win32/api/natupnp/nf-natupnp-istaticportmappingcollection-add[API,title=IStaticPortMappingCollection (natupnp.h) API], https://learn.microsoft.com/en-us/windows/win32/api/_upnp/[generic API])|✓ |✗ |✗ |✗ |2001 (Windows XP/Xbox) |3 link:#compatibility-issues[compatibility issues], with IGDv2, UDA 2.0 and only request infinite/static port map duration
+|Apple macOS/iOS (https://developer.apple.com/documentation/dnssd/1804751-dnsservicenatportmappingcreate[API,title=DNS Service Discovery (dnssd) API], https://developer.apple.com/library/archive/samplecode/PortMapper/Introduction/Intro.html[example])|✓ |✓ |✓^1^ |✗ |2007 (no PCP, macOS 10.5, iOS 1), 2013 (macOS 10.9, iOS 7) |Unresolved link:#compatibility-issues[compatibility issue] with IGDv2
+|Microsoft Windows/Xbox (https://learn.microsoft.com/en-us/windows/win32/api/natupnp/nf-natupnp-istaticportmappingcollection-add[API,title=IStaticPortMappingCollection (natupnp.h) API], https://learn.microsoft.com/en-us/windows/win32/api/_upnp/[generic API])|✓ |✗ |✗ |✗ |2001 (Windows XP/Xbox) |3 unresolved link:#compatibility-issues[compatibility issues], with IGDv2, UDA 2.0 and can only request/list infinite/static port mapping duration
 |===
 
 ^1^ PCP is tried first. +
@@ -120,6 +121,7 @@ Only known vulnerabilities (CVEs/VUs) that affect multiple implementations or ar
 |===
 |Protocol |Product |Vulnerability |Published
 
+|UPnP IGD |Microsoft client |https://nvd.nist.gov/vuln/detail/CVE-2025-26665[CVE-2025-26665 - upnphost.dll elevation of privilege] |2025
 |UPnP IGD |Microsoft client |https://nvd.nist.gov/vuln/detail/CVE-2025-21389[CVE-2025-21389 - upnphost.dll denial of service] |2025
 |UPnP IGD |Microsoft client |https://nvd.nist.gov/vuln/detail/CVE-2025-21300[CVE-2025-21300 - upnphost.dll denial of service] |2025
 |UPnP IGD |Microsoft client |https://nvd.nist.gov/vuln/detail/CVE-2023-36585[CVE-2023-36585 - upnphost.dll denial of service] |2023
@@ -143,7 +145,7 @@ Only known vulnerabilities (CVEs/VUs) that affect multiple implementations or ar
 |===
 |Years |UPnP IGD |NAT-PMP |PCP
 
-|2025 |2/0 |0/0 |0/0
+|2025 |3/0 |0/0 |0/0
 |2020-2024 |48/1 |0/0 |0/0
 |2015-2019 |49/1 |0/0 |0/0
 |2010-2014 |21/4 |0/1 |0/0
@@ -180,7 +182,7 @@ As of 2015, UPnP IGDv1 is officially https://openconnectivity.org/developer/spec
 
 === UPnP IGDv2
 
-UPnP IGDv2, published in 2010, added IPv6 port map support and removed support for infinite/static port map duration (with a value of 0) for IGDv1 clients as well. The standards are backwards compatible, see https://upnp.org/specs/arch/UPnP-arch-DeviceArchitecture-v1.1.pdf#page=66[2.5.5 Versioning], 1 Discovery paragraph starting with "Versioning: Discovery" and 1.2.2 Device available … paragraph starting with "Updated UPnP device", but there are compatibility issues, e.g. with Microsoft's built-in IGDv1 client.
+UPnP IGDv2, published in 2010, added IPv6 port mapping support and removed support for infinite/static port mapping duration (with a value of 0) for IGDv1 clients as well. The standards are backwards compatible, see https://upnp.org/specs/arch/UPnP-arch-DeviceArchitecture-v1.1.pdf#page=66[2.5.5 Versioning], 1 Discovery paragraph starting with "Versioning: Discovery" and 1.2.2 Device available … paragraph starting with "Updated UPnP device", but there are compatibility issues, e.g. with Microsoft's built-in IGDv1 client.
 
 * https://upnp.org/specs/gw/UPnP-gw-InternetGatewayDevice-v2-Device.pdf[InternetGatewayDevice:2 device]
 * For IPv4 port maps: https://upnp.org/specs/gw/UPnP-gw-WANIPConnection-v2-Service.pdf[WANIPConnection:2 service] of https://upnp.org/specs/gw/UPnP-gw-WANConnectionDevice-v2-Device.pdf[WANConnectionDevice:2]
@@ -191,15 +193,15 @@ UPnP IGDv2, published in 2010, added IPv6 port map support and removed support f
 === Developer notes
 
 * Check known link:#compatibility-issues[compatibility issues] before implementing
-* Note the different handling of port map duration depending on whether a UPnP IGDv1/IGDv2 router is used, see link:#port-map-duration[port map duration]
+* Note the different handling of port mapping duration depending on whether a UPnP IGDv1/IGDv2 router is used, see link:#port-mapping-duration[port mapping duration]
 * UPnP IGDv2 clients should use their IPv6 GUA (source) address to create IPv6 port maps, see https://upnp.org/specs/gw/UPnP-gw-WANIPv6FirewallControl-v1-Service.pdf#page=19[2.6.4.3 Service Requirements]
 * For IPv6, AddPinhole can always be used instead of UpdatePinhole, even for renewals
 * To avoid unnecessary multicast packets, the SSDP notification cache-control max-age header should be set no less than the minimum of 1800 seconds (UDA standard), and notifications should be sent twice during this period to mitigate loss
 * https://upnp.org/specs/gw/UPnP-gw-Layer3Forwarding-v1-Service.pdf[Layer3Forwarding:1] can be implemented as a single (dummy) service, as some old clients cannot process an UPnP IGD without an embedded service (IGD's direct serviceList empty)
-* For security reasons, the optonal LANHostConfigManagement:1 of LANDevice:1 should not be implemented, as it allows e.g. the DNS server to be changed
-* The optional, legacy services WANPPPConnection:1, WANPOTSLinkConfig:1, WANDSLLinkConfig:1, WANCableLinkConfig:1, WANEthernetLinkConfig:1 of WANConnectionDevice:1 should not be implemented, as it allows the login credentials to be changed or obtained
+* For security reasons, the optonal legacy service LANHostConfigManagement:1 of LANDevice:1 should not be implemented, as it allows e.g. the DNS server to be changed
+* For security reasons, the optonal legacy services WANPPPConnection:1, WANPOTSLinkConfig:1, WANDSLLinkConfig:1, WANCableLinkConfig:1, WANEthernetLinkConfig:1 of WANConnectionDevice:1 should not be implemented, as it allows unsafe actions like the login credentials to be changed or obtained and more
 * For optional UPnP IGDv1/v2 services to be implemented, see https://openconnectivity.org/developer/specifications/upnp-resources/upnp/internet-gateway-device-igd-v-2-0/[OCF IGD website,title=Open Connectivity Foundation]
-* Fortunately, these ISO/IEC standards can be downloaded free of charge as publicly available standards in ZIP archives: https://standards.iso.org/ittf/PubliclyAvailableStandards/c057195_ISO_IEC_29341-1_2011(E).zip[UDA 1.0]/link:https://standards.iso.org/ittf/PubliclyAvailableStandards/c057494_ISO_IEC_29341-1-1_2011(E).zip[UDA 1.1] (preferred)/link:https://standards.iso.org/ittf/PubliclyAvailableStandards/c069286_ISO_IEC_29341-1-2_2017(E).zip[UDA 2.0] and link:https://standards.iso.org/ittf/PubliclyAvailableStandards/c069153_ISO_IEC_29341-24-1_2017(E).zip[IGDv2], https://standards.iso.org/ittf/PubliclyAvailableStandards/c069156_ISO_IEC_29341-24-10_2017(E).zip[WANIPConnection:2 service], https://standards.iso.org/ittf/PubliclyAvailableStandards/c069157_ISO_IEC_29341-24-11_2017(E).zip[WANIPv6FirewallControl:1 service], https://standards.iso.org/ittf/PubliclyAvailableStandards/c052733_ISO_IEC_29341-8-15_2008(E).zip[WANCommonInterfaceConfig:1 service] and https://standards.iso.org/ittf/PubliclyAvailableStandards/[more]
+* Also available as publicly available ISO/IEC standards, free of charge, unfortunately not directly linkable, and as ZIP: https://standards.iso.org/ittf/PubliclyAvailableStandards/c057195_ISO_IEC_29341-1_2011(E).zip[UDA 1.0]/link:https://standards.iso.org/ittf/PubliclyAvailableStandards/c057494_ISO_IEC_29341-1-1_2011(E).zip[UDA 1.1] (preferred)/link:https://standards.iso.org/ittf/PubliclyAvailableStandards/c069286_ISO_IEC_29341-1-2_2017(E).zip[UDA 2.0] and link:https://standards.iso.org/ittf/PubliclyAvailableStandards/c069153_ISO_IEC_29341-24-1_2017(E).zip[IGDv2], https://standards.iso.org/ittf/PubliclyAvailableStandards/c069156_ISO_IEC_29341-24-10_2017(E).zip[WANIPConnection:2 service], https://standards.iso.org/ittf/PubliclyAvailableStandards/c069157_ISO_IEC_29341-24-11_2017(E).zip[WANIPv6FirewallControl:1 service], https://standards.iso.org/ittf/PubliclyAvailableStandards/c052733_ISO_IEC_29341-8-15_2008(E).zip[WANCommonInterfaceConfig:1 service] and https://standards.iso.org/ittf/PubliclyAvailableStandards/[more]
 
 === UPnP IGD term
 
@@ -217,7 +219,7 @@ By default, router IPs and port 5351/UDP are used to create port maps, or PCP se
 
 * https://datatracker.ietf.org/doc/html/rfc6887[Port Control Protocol (PCP) RFC 6887] (https://www.rfc-editor.org/rfc/inline-errata/rfc6887.html#btn_3621[Errata])
 
-The Port Control Protocol (PCP) is the successor to NAT-PMP, has similar protocol concepts and packet formats, but adds support for IPv6 port maps and options/extensions.
+The Port Control Protocol (PCP) is the successor to NAT-PMP, shares similar protocol concepts and packet formats, but supports IPv6 port mapping and options/extensions.
 
 === PCP client nonces
 
@@ -279,4 +281,4 @@ Coming soon …
 
 Coming soon …
 
-© 2025 Self-Hosting-Group, version 1.1.1+2025-05-15
+© 2025 Self-Hosting-Group, version 1.1.2+2025-11-20
